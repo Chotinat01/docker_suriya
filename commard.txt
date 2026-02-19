@@ -1,0 +1,76 @@
+dovker -v  //เช็คversion กนแาำพ
+
+// เช็คว่าdocker runได้ปกติป่าว
+docker run
+
+// เช็คว่ามีdocker ไหน run อยู่บ้าง   
+docker ps --all
+
+// ใช้ตรวจสอบรายชื่อimagesทั้งหมด ในdocker ของเรา
+docker images
+
+// สร้าง images rubybox
+docker rub busybox
+
+ให้ rubybox ping ไปที่google
+docker rub busybox ping google.com
+
+// ใช้หยุดcontainer ที่ต้องการ
+docker stop <container_id>
+
+// ดึงโหลดcontainerที่ต้องการ
+docker pull <images_name>
+
+// สร้างcomtainerใหม่ จากตัวที่เลือก สร้าง ไม่ใช่run
+docker create <images_name>
+
+// หยุดรันตัวที่เลือก
+docker start <container_id>
+
+// ลบ
+docker rm <container_id>
+
+// ลบทุกอย่างที่อยู่บนserverทั้งหมด หรือไม่ได้run
+docker system prune
+
+// ใช้รัน คอนเทรนเนอร์ nginx
+docker run nginx
+
+// การเข้าไปในcontainer ที่ต้องการ
+docker exec -it <container_id or name> sh
+
+//
+docker exec -it <container_id or name> bash
+
+//
+cd /user/share/nginx
+
+//
+cat index.html
+
+//
+docker run -p 80(ตัวเลขที่หลายเลข port ที่ใช้เข้าถึงเว็บbrowser):80(ใช้เข้าcontainer) nginx
+
+docker run -d -p 8000:80 nginx
+
+// เช็คimagesทั้งหมด
+docker images 
+
+// เช็ด
+docker image inspeect nginx
+
+docker image rm <id>
+
+docker pull wordpress
+
+docker pull mysql:5.7
+
+docker pull phpmyadmin/phpmyadmin
+
+// 
+docker network create wordpress
+
+docker run --name mysql --network wordpress -e MYSQL_ROOT_PASSWORD=1111 -e MYSQL_DATABASE=wordpress_db -e MYSQL_USER=wordpress -e MYSQL_PASSWORD=wordpress -d mysql:5.7
+ 
+Name: Chotinat
+pass:F0w&IRVPovEOG*gk^v
