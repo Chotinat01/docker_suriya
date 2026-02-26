@@ -74,3 +74,62 @@ docker run --name mysql --network wordpress -e MYSQL_ROOT_PASSWORD=1111 -e MYSQL
  
 Name: Chotinat
 pass:F0w&IRVPovEOG*gk^v
+
+------------------------------------------
+
+*****Join Nettworl*****
+docker network connect wordpress mnysql
+docker network connect wordpress pma
+
+
+***การเก็บข้อมูล****
+1. เก้บข้อมูลที่container
+2. volume
+3. bindmount
+
+แบบที่2 volume
+// ใช้แสดงรายการvolumeทั้งหมดที่มีอยู่ในระบบ
+docker volume ls
+// สร้าง
+docker volume create wp_volume
+//ลบ
+docker volume rm wp_volume
+
+// แสดงที่อยู่ volume /var/www/html
+docker container inspect wordpress
+
+// แสดงที่อยุ่ volume /var/lib/mysql
+docker container inspect mysql
+
+//สร้างvolume ใหม่
+docker volume create wp_volume
+docker network create wordpress02
+docker volume create mysql_volume
+
+docker run -d --name mysql02 --network wordpress02 -v mysql_volume:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=1111 -e MYSQL_DATABASE=wordpress02_db -e MYSQL_USER=wordpress -e MYSQL_PASSWORD=wordpress  mysql:5.7
+docker run -d --name wordpress02 --network wordpress02 -v wp_volume:/var/www/html -e WORDPRESS_DB_HOST=mysql02 -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=wordpress -e WORDPRESS_DB_NAME=wordpress02_db -p 889:80 wordpress
+docker run --name pma02 --network wordpress02 -p 8889:80 -e PMA_ARBITRARY=1 -d phpmyadmin/phpmyadmin
+
+Name: mmmmm
+Pass: ihRP$qS1HB4@p6!&YW
+
+แบบ3 bindmount
+docker network create wordpress03
+docker network create wordpress03
+docker run -d --name mysql03 --network wordpress03 -v C:\docker101\mysql:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=1111 -e MYSQL_DATABASE=wordpress03_db -e MYSQL_USER=wordpress -e MYSQL_PASSWORD=wordpress  mysql:5.7
+docker run -d --name wordpress03 --network wordpress03 -v C:\docker101\wp:/var/www/html -e WORDPRESS_DB_HOST=mysql03 -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=wordpress -e WORDPRESS_DB_NAME=wordpress03_db -p 890:80 wordpress
+docker run --name pma03 --network wordpress03 -p 8890:80 -e PMA_ARBITRARY=1 -d phpmyadmin/phpmyadmin
+
+Name: pppppp
+Pass: mCUYEQ*n%Q%O%HayQJ
+
+
+//docker-compose.yml
+Name: mp
+Pass: 
+*)(Q7uH6a8bJhHacl9
+
+
+/9000
+Name: admin
+Pass: admin123456789
